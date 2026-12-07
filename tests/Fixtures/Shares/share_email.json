@@ -1,0 +1,9 @@
+{
+    "id": 7,
+    "object": "Votre rapport",
+    "content": "Bonjour, ci joint un partage par email.",
+    "owner_id": 12,
+    "share_id": 13,
+    "creation_date": "2026-12-07T10:00:00+01:00",
+    "recipients": [{ "email": "client@example.test" }, "autre@example.test"]
+}

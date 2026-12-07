@@ -205,6 +205,62 @@ $token = $client->tokens()->createFileToken($fileId, FileTokenType::Edit);
 $token->getToken();
 ```
 
+## Sharing files and collecting uploads
+
+`$client->shares()` creates public share links (consultation and/or
+download), and `$client->uploadLinks()` creates upload (deposit) links
+through which anyone holding the URL can drop files into a folder. Both can
+also be sent by Voltn itself, by email, to a list of recipients.
+
+```php
+use RocketC31\Voltn\Model\ShareFlag;
+use RocketC31\Voltn\Model\ShareItem;
+use RocketC31\Voltn\Model\ShareRecipient;
+use RocketC31\Voltn\Model\UploadLinkFlag;
+
+// Share link, valid 15 days. Pass the GUID so the link follows new versions.
+$share = $client->shares()->create(
+    [ShareItem::file($file->getId(), $file->getGuid()), ShareItem::folder($folderId)],
+    name: 'November report',
+    expiresAt: new DateTimeImmutable('+15 days'),
+    flags: [ShareFlag::PreviewAndDownload],   // default
+    password: null,                            // a password adds ShareFlag::Password
+);
+$share->getUrl();       // public URL to send
+$share->isExpired();
+
+// Same, but Voltn emails each recipient their own access key.
+$client->shares()->sendByEmail(
+    [ShareItem::file($fileId)],
+    [new ShareRecipient('client@example.com')],
+    subject: 'Your report',
+    message: 'Hello, here is your report.',
+    expiresAt: new DateTimeImmutable('+15 days'),
+);
+
+// Upload link to a folder, the owner being notified of each deposit.
+$link = $client->uploadLinks()->create(
+    $folderId,
+    name: 'Your documents',
+    expiresAt: new DateTimeImmutable('+30 days'),
+    flags: [UploadLinkFlag::DepositReceipt],
+);
+$link->getUrl();
+
+// Upload invitation by email: each recipient's files land in a subfolder
+// named after their email.
+$client->uploadLinks()->sendByEmail($folderId, [new ShareRecipient('client@example.com')], 'Your documents', 'Hello, please upload…');
+```
+
+Both clients also read (`get()`, `getByKey()`, `getEmail()`), list
+(`list()`, `listEmails()`, paginated `Page` objects with `getItems()`,
+`getTotal()` and `hasMore()`), update (`update()`, `updateEmail()`: null
+arguments are left unchanged) and delete (`delete()`, `deleteEmail()`) what
+they create. An expired share link still exists but no longer gives access.
+
+The deprecated `/sharelink` endpoints are not wrapped: `shares()` uses their
+replacement, `/share`.
+
 ## Path-based lookups and quotas
 
 `$client->sync()` wraps Voltn's synchronisation endpoints, which let you

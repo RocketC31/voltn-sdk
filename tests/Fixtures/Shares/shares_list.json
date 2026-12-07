@@ -1,0 +1,9 @@
+{
+    "offset_start": 0,
+    "nb_objects": 2,
+    "nb_total_objects": 3,
+    "objects": [
+        { "id": 12, "key": "abc", "flags": 4 },
+        { "id": 13, "key": "def", "flags": 2 }
+    ]
+}

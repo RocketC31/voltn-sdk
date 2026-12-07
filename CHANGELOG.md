@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `$client->shares()` (`Resources\ShareClient`): share links on files and
+  folders (`/share`: create, get, get by key, list, update, delete) with
+  expiration date, password, rights and protections as `ShareFlag`, and
+  shares sent by email by Voltn (`/share/email`: `sendByEmail()`,
+  `getEmail()`, `listEmails()`, `updateEmail()`, `deleteEmail()`).
+- `$client->uploadLinks()` (`Resources\UploadLinkClient`): upload (deposit)
+  links to a folder (`/ulink`) and upload invitations sent by email
+  (`/ulink/email`), same operations, protections as `UploadLinkFlag`.
+- Models `Share`, `ShareEmail`, `ShareItem`, `ShareRecipient`, `UploadLink`,
+  `UploadLinkEmail`, and a paginated `Page` for the listings.
+
 ## [0.3.0] - 2026-10-01
 
 ### Added

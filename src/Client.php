@@ -13,8 +13,10 @@ use RocketC31\Voltn\Http\HttpTransport;
 use RocketC31\Voltn\Resources\FileClient;
 use RocketC31\Voltn\Resources\FolderClient;
 use RocketC31\Voltn\Resources\RootClient;
+use RocketC31\Voltn\Resources\ShareClient;
 use RocketC31\Voltn\Resources\SyncClient;
 use RocketC31\Voltn\Resources\TokenClient;
+use RocketC31\Voltn\Resources\UploadLinkClient;
 use RocketC31\Voltn\Upload\TusUploadManager;
 
 /**
@@ -40,6 +42,10 @@ final class Client
 
     private SyncClient $sync;
 
+    private ShareClient $shares;
+
+    private UploadLinkClient $uploadLinks;
+
     private TusUploadManager $tus;
 
     public function __construct(
@@ -55,6 +61,8 @@ final class Client
         $this->roots = new RootClient($this->transport);
         $this->tokens = new TokenClient($this->transport);
         $this->sync = new SyncClient($this->transport);
+        $this->shares = new ShareClient($this->transport);
+        $this->uploadLinks = new UploadLinkClient($this->transport);
         $this->tus = new TusUploadManager($this->transport, $this->tusTransport, $this->requestFactory, $this->streamFactory);
     }
 
@@ -81,6 +89,16 @@ final class Client
     public function sync(): SyncClient
     {
         return $this->sync;
+    }
+
+    public function shares(): ShareClient
+    {
+        return $this->shares;
+    }
+
+    public function uploadLinks(): UploadLinkClient
+    {
+        return $this->uploadLinks;
     }
 
     public function tus(): TusUploadManager
